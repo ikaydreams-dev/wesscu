@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Union - Your Financial Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e5fa8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #1e5fa8;
+        }
+
+        .btn-primary {
+            background: #f39c12;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #e67e22;
+        }
+
+        .btn-secondary {
+            background: #1e5fa8;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #164178;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: 2px solid white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #1e5fa8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(30, 95, 168, 0.7) 0%, rgba(46, 125, 180, 0.7) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%236b8fa3" width="1200" height="600"/><circle cx="200" cy="100" r="150" fill="rgba(255,255,255,0.1)"/><circle cx="1000" cy="400" r="200" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        section {
+            padding: 4rem 2rem;
+        }
+
+        .principles {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .principle-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            background: #d4dfe7;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .principle-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .principle-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .community {
+            background: white;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .community-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .community-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .community-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 2rem;
+            background: white;
+        }
+
+        .card-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .card-content p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .team {
+            background: #f8f9fa;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            text-align: center;
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .team-card .avatar {
+            width: 120px;
+            height: 120px;
+            background: #d4dfe7;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #999;
+        }
+
+        .team-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: #1a1a1a;
+        }
+
+        .team-card p {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .cta {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .cta p {
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact {
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: #d4dfe7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            color: #1a1a1a;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .contact-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e5fa8;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1e5fa8;
+            box-shadow: 0 0 0 3px rgba(30, 95, 168, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-note {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-section p {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 30px;
+            height: 30px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #1e5fa8;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons,
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div style="width: 20px; height: 20px; background: #1e5fa8; border-radius: 50%;"></div>
+            Credit Union
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#home">About Us</a>
+            <button class="btn-primary" onclick="openPage('home')">Become a Member</button>
+            <button class="btn-secondary" onclick="openPage('home')">Login</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Lorem ipsum dolor sit amet consectetur adipisicing.</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum sunt accusamus molestias nihil omnis dicta, voluptate aliquid cum et dolorem.</p>
+        <div class="hero-buttons">
+            <button class="btn-primary" onclick="openPage('contact')">Lorem, ipsum dolor.</button>
+            <button class="btn-outline" onclick="openPage('home')">Lorem, ipsum.</button>
+        </div>
+    </section>
+
+    <!-- Guiding Principles -->
+    <section class="principles">
+        <h2 class="section-title">Lorem, ipsum dolor.</h2>
+        <p class="section-subtitle">Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt sit rerum quos, dolorem suscipit blanditiis.</p>
+        
+        <div class="principles-grid">
+            <div class="principle-card">
+                <div class="icon">🛡️</div>
+                <h3>Lorem, ipsum.</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolorum, fugiat?.</p>
+            </div>
+            <div class="principle-card">
+                <div class="icon">👁️</div>
+                <h3>Lorem, ipsum.</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, et?</p>
+            </div>
+            <div class="principle-card">
+                <div class="icon">❤️</div>
+                <h3>Lorem, ipsum.</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem, incidunt.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Impact -->
+    <section class="community">
+        <h2 class="section-title">Lorem ipsum dolor sit amet.</h2>
+        <p class="section-subtitle">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta similique provident quam id nemo nam, libero molestiae quia ab tenetur.</p>
+        
+        <div class="community-grid">
+            <div class="community-card">
+                <div style="width: 100%; height: 250px; background: linear-gradient(135deg, #4a9d6f 0%, #2d6a4f 100%);"></div>
+                <div class="card-content">
+                    <h3>Lorem, ipsum.</h3>
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Impedit aperiam possimus aliquam labore rem.</p>
+                </div>
+            </div>
+            <div class="community-card">
+                <div style="width: 100%; height: 250px; background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);"></div>
+                <div class="card-content">
+                    <h3>Lorem, ipsum dolor.</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Temporibus, aspernatur.</p>
+                </div>
+            </div>
+            <div class="community-card">
+                <div style="width: 100%; height: 250px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);"></div>
+                <div class="card-content">
+                    <h3>Lorem, ipsum.</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid, omnis?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+        <h2 class="section-title">Lorem, ipsum dolor.</h2>
+        <p class="section-subtitle">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis.</p>
+        
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="avatar">👩</div>
+                <h3>Lorem, ipsum.</h3>
+                <p>Lorem, ipsum dolor.</p>
+            </div>
+            <div class="team-card">
+                <div class="avatar">👨</div>
+                <h3>Lorem, ipsum.</h3>
+                <p>Lorem, ipsum dolor.</p>
+            </div>
+            <div class="team-card">
+                <div class="avatar">👩</div>
+                <h3>Lorem, ipsum.</h3>
+                <p>Lorem, ipsum dolor.</p>
+            </div>
+            <div class="team-card">
+                <div class="avatar">👨</div>
+                <h3>Lorem, ipsum.</h3>
+                <p>Lorem ipsum dolor sit.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Lorem ipsum dolor sit amet.</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium vitae rem beatae.</p>
+        <div class="cta-buttons">
+            <button class="btn-primary" onclick="openPage('contact')">Open an Account</button>
+            <button class="btn-secondary" onclick="openPage('contact')">Contact Us</button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Lorem, ipsum dolor.</h2>
+        <p class="section-subtitle">Lorem ipsum dolor sit, amet consectetur adipisicing.</p>
+        
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">☎️</div>
+                    <div class="contact-details">
+                        <h3>Member Services</h3>
+                        <p>(555) 123-4567</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-details">
+                        <h3>General Inquiries</h3>
+                        <p>hello@creditunion.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h3>Main Branch</h3>
+                        <p>123 Main Street, Anytown, USA 12345</p>
+                        <p>Mon-Fri: 9am - 5pm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="margin-bottom: 1.5rem; color: #1a1a1a;">Send Us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option>General Inquiry</option>
+                            <option>Membership</option>
+                            <option>Loans</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                        <p class="form-note">Please do not include sensitive information like account numbers in this form.</p>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo" style="color: white; margin-bottom: 1rem;">
+                    <div style="width: 20px; height: 20px; background: white; border-radius: 50%;"></div>
+                    Credit Union
+                </div>
+                <p>Lorem ipsum dolor sit amet.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Solutions</h3>
+                <p><a href="#home">Checking</a></p>
+                <p><a href="#home">Savings</a></p>
+                <p><a href="#home">Loans</a></p>
+                <p><a href="#home">Credit Cards</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <p><a href="#contact">Contact</a></p>
+                <p><a href="#home">FAQs</a></p>
+                <p><a href="#home">Locations</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <p><a href="#home">About</a></p>
+                <p><a href="#home">Careers</a></p>
+                <p><a href="#home">Press</a></p>
+                <h3 style="margin-top: 1rem;">Follow Us</h3>
+                <div class="social-links">
+                    <a href="#home">f</a>
+                    <a href="#home">𝕏</a>
+                    <a href="#home">in</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Credit Union. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function openPage(page) {
+            if (page === 'contact') {
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            } else if (page === 'home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
